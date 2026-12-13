@@ -2,22 +2,24 @@
 
 [Overview](README.md) · [日本語](README.ja.md) · [Contributions](contributions.md) · [Drafts and tests](external-references.md)
 
-Dates follow the IETF archive in UTC. The final entry is 14 December at 03:31 in Japan. Links go to individual messages. This selection follows the outcome-check discussion across several threads.
+The 30 entries use the IETF archive’s UTC timestamps. The last post is dated 14 December at 08:04 in Japan. Each link opens the original message.
 
 ## 8–9 December · Identifying an interrupted operation
 
 | Date and time | Public post | What changed |
 | --- | --- | --- |
 | 8 Dec 17:35 | [Sascha Witaseck](https://mailarchive.ietf.org/arch/msg/agentproto/tZKEIVMmldVO42_2p3XXHe8UOZ4/) | Raised a gap between the hotel example and the requirements table. Proposed a preassigned identifier and B1-9. |
+| 8 Dec 18:30 | [Kayode Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/GNzqqSGsWUe7sWRDcp7Mi37zLRE/) | Supported binding a preassigned identifier to the request parameters. Specified three possible outcomes and later retrieval if an outcome becomes known. |
 | 8 Dec 20:15 | [Witaseck, revised proposal](https://mailarchive.ietf.org/arch/msg/agentproto/HzOChuUk_VFDRD7fgz7zDUnSn_Y/) | Added a stated retention period and a check of the operation’s current state. |
 | 9 Dec 09:25 | [Tirumal Reddy](https://mailarchive.ietf.org/arch/msg/agentproto/IuSzLapWgExiwXaoqnrY2GdeCJ8/) | Proposed extending B1-6 so that the resumed dialog supports learning the outcome. |
+| 9 Dec 11:39 | [Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/Pnl021XjLDJvklnEKgb3NjYFNX4/) | Suggested that resumption might suffice if the original operation could be identified, its current outcome retrieved, and parameter mismatches and duplicate execution prevented. |
 
 ## 11–12 December · What an inquiry communicates
 
 | Date and time | Public post | Contribution |
 | --- | --- | --- |
-| 11 Dec 14:25 | [Shuichi Kumon (Ise)](https://mailarchive.ietf.org/arch/msg/agentproto/yFRE-rN2WDX2X8nuK29Od-h0eJQ/) | Reported the two-service simulation. A status inquiry conveys no new execution instruction or authority. |
-| 11 Dec 15:43 | [Kayode Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/PT73J6nP_Fei6ym81Ep6I4Xjv8Y/) | Separated inquiry semantics from duplicate prevention and parameter binding. |
+| 11 Dec 14:25 | [Ise (Shuichi Kumon)](https://mailarchive.ietf.org/arch/msg/agentproto/yFRE-rN2WDX2X8nuK29Od-h0eJQ/) | Reported the two-service simulation. A status inquiry conveys no new execution instruction or authority. |
+| 11 Dec 15:43 | [Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/PT73J6nP_Fei6ym81Ep6I4Xjv8Y/) | Separated inquiry semantics from duplicate prevention and parameter binding. |
 | 11 Dec 15:48 | [Orie](https://mailarchive.ietf.org/arch/msg/agentproto/-2dFnS1vXT2XddwsStDlYFwpqIw/) | Asked where dialog coordination ends and application behavior begins. |
 | 11 Dec 16:07 | [Kumon](https://mailarchive.ietf.org/arch/msg/agentproto/jdLraa3HX9mC7KqosCCNKsQKIkU/) | Limited the proposal to what a participant communicates and left internal reassessment to the application. |
 | 12 Dec 06:14 | [Arjun Garg](https://mailarchive.ietf.org/arch/msg/agentproto/864FEyktw6Im-W2kVbYnmNuTSwk/) | Opened the architecture discussion on authorization freshness and checkpoint decisions. |
@@ -44,3 +46,5 @@ Dates follow the IETF archive in UTC. The final entry is 14 December at 03:31 in
 | 18:18 | [Kumon](https://mailarchive.ietf.org/arch/msg/agentproto/Rgrb_kJ7FJEx2v2BbGciEyAWT48/) | Described limits on inferring non-execution and retry safety once records are lost. |
 | 18:25 | [Garg](https://mailarchive.ietf.org/arch/msg/agentproto/a80BDYyavU-P-JWCND_Zdc6XgcQ/) | Supported the hotel criteria and reported a separate study on comparing evidence references. |
 | 18:31 | [Garg](https://mailarchive.ietf.org/arch/msg/agentproto/RcSc664frBAEoJYmxnDJIt6tEFs/) | Summarized eight points for the editors and identified contributors. |
+| 20:46 | [Kumon](https://mailarchive.ietf.org/arch/msg/agentproto/rU9Hv1JOMFDBZVYK18CdMdsoE14/) | Clarified that a retrieval denial alone leaves independently established execution status intact. Also explained the limits of what a caller can infer after retention expires. |
+| 23:04 | [Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/Lg5yxmGGAm2dmXl_hlOeQQxQukY/) | Cited Kumon’s point about missing records and proposed separate B1-9 wording. Neither expiry nor a missing record alone establishes non-execution or safe resubmission. |

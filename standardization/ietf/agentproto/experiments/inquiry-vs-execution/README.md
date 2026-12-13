@@ -2,12 +2,12 @@
 
 [Overview](../../README.md) · [日本語](../../README.ja.md) · [Source notes](../../external-references.md)
 
-**Evidence.** [Shuichi Kumon (Ise) reported a simulation](https://mailarchive.ietf.org/arch/msg/agentproto/yFRE-rN2WDX2X8nuK29Od-h0eJQ/) on 11 December 2026. The table describes that report. It does not supply a new run or reconstruct the original code.
+**Evidence.** [Ise (Shuichi Kumon) reported a simulation](https://mailarchive.ietf.org/arch/msg/agentproto/yFRE-rN2WDX2X8nuK29Od-h0eJQ/) on 11 December 2026. The table describes that report. It does not supply a new run or reconstruct the original code.
 
 | Service | When the original request ran | Reply to the inquiry | Duplicate execution |
 | --- | --- | --- | --- |
-| A | Before the inquiry | Success | None reported |
-| B | First ran while the inquiry was handled | Success | None reported |
+| Service 1 | Before the inquiry | Success | None reported |
+| Service 2 | First ran while the inquiry was handled | Success | None reported |
 
 Both services avoided a duplicate. The observed reply and execution count alone cannot establish what authority the service relied on. Timing alone also cannot establish that the inquiry caused execution.
 

@@ -2,7 +2,7 @@
 
 [日本語版](README.ja.md) · [Public posts](timeline.md) · [Contributions](contributions.md) · [Drafts and tests](external-references.md) · [Open questions](open-questions.md)
 
-**Independent M-Anchor research notes.** This snapshot covers 8–13 December 2026 UTC, through [Arjun Garg’s list summary](https://mailarchive.ietf.org/arch/msg/agentproto/RcSc664frBAEoJYmxnDJIt6tEFs/) at 18:31 UTC on 13 December. It records participants’ proposals and observations. It implies no working group decision or endorsement of M-Anchor.
+**Independent M-Anchor research notes.** This selection covers 30 public posts from 8–13 December 2026 UTC. It includes [Arjun Garg’s summary](https://mailarchive.ietf.org/arch/msg/agentproto/RcSc664frBAEoJYmxnDJIt6tEFs/), [the reply from Ise (Shuichi Kumon)](https://mailarchive.ietf.org/arch/msg/agentproto/rU9Hv1JOMFDBZVYK18CdMdsoE14/) and [Kayode Elekula’s proposed B1-9 text](https://mailarchive.ietf.org/arch/msg/agentproto/Lg5yxmGGAm2dmXl_hlOeQQxQukY/) at 23:04 UTC on 13 December. These are participants’ contributions. The record implies no working group decision or endorsement of M-Anchor.
 
 ## The hotel example
 
@@ -17,16 +17,16 @@ That is a **proposed example of successful recovery**. It illustrates why a sing
 | What the participant observes | What remains open without further evidence |
 | --- | --- |
 | A checkpoint was approved. | Did the operation run? Did the requester receive its result? |
-| A retrieval request was denied. | Whether the original operation ran. A denial alone does not invalidate an independently established result. |
+| A retrieval request was denied. | The denial alone cannot tell the requester whether the operation ran. As [Kumon clarified](https://mailarchive.ietf.org/arch/msg/agentproto/rU9Hv1JOMFDBZVYK18CdMdsoE14/), it also leaves intact any execution status already established by other reliable evidence. |
 | A fresh reply establishes the booking outcome. | Which earlier inquiry each earlier reply answered. |
 | One reservation exists. | How many times the booking handler ran. |
-| The request record is no longer available. | Whether the operation ran and whether resubmission is safe. |
+| The request record is no longer available. | Whether the operation ran and whether resubmission is safe. [Elekula’s B1-9 proposal](https://mailarchive.ietf.org/arch/msg/agentproto/Lg5yxmGGAm2dmXl_hlOeQQxQukY/) addresses both inferences. |
 
 ## Evidence behind the examples
 
 | Case | Status in this record |
 | --- | --- |
-| [Inquiry and execution](experiments/inquiry-vs-execution/README.md) | Shuichi Kumon (Ise) reported a simulation comparing two services. |
+| [Inquiry and execution](experiments/inquiry-vs-execution/README.md) | Kumon reported a simulation comparing two services. |
 | [Outcome recovery](experiments/outcome-recovery/README.md) | Proposed two-caller hotel scenario. Separate implementation tests cover parts of it. |
 | [Reply correlation](experiments/correlation-loss/README.md) | Radiolaria reported an offline swap check on bank and kitchen records. The relay scenario is a proposal. |
 | [Identifier expiry](experiments/retention-expiry/README.md) | Inference example. The cited venue test concerns an expired hold while its identifier is retained. |

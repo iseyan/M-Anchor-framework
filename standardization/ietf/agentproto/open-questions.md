@@ -2,11 +2,11 @@
 
 [Overview](README.md) · [日本語](README.ja.md) · [Contributions](contributions.md)
 
-These questions describe the evidence available through [the 13 December summary](https://mailarchive.ietf.org/arch/msg/agentproto/RcSc664frBAEoJYmxnDJIt6tEFs/). The suggested checks below are research notes from this project. They impose no protocol requirement.
+This selection includes [Garg’s summary](https://mailarchive.ietf.org/arch/msg/agentproto/RcSc664frBAEoJYmxnDJIt6tEFs/) and subsequent posts through [Elekula’s B1-9 proposal](https://mailarchive.ietf.org/arch/msg/agentproto/Lg5yxmGGAm2dmXl_hlOeQQxQukY/) at 23:04 UTC on 13 December 2026. The suggested checks below are research notes from this project. They impose no protocol requirement.
 
 ## What identifies an operation after reconnection?
 
-[Witaseck](https://mailarchive.ietf.org/arch/msg/agentproto/HzOChuUk_VFDRD7fgz7zDUnSn_Y/) and [Wright](https://mailarchive.ietf.org/arch/msg/agentproto/PhxbTQmDVIHQudQJO5CQApjNQyE/) favor an identifier known before the first send. [Reddy](https://mailarchive.ietf.org/arch/msg/agentproto/IuSzLapWgExiwXaoqnrY2GdeCJ8/) proposed resuming the dialog to inquire about the request. [Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/cva-H0oX50t-o0r9pHylGF91bkU/) asked whether existing request and Task correlation is sufficient.
+[Witaseck](https://mailarchive.ietf.org/arch/msg/agentproto/HzOChuUk_VFDRD7fgz7zDUnSn_Y/) and [Wright](https://mailarchive.ietf.org/arch/msg/agentproto/PhxbTQmDVIHQudQJO5CQApjNQyE/) favor an identifier known before the first send. [Reddy](https://mailarchive.ietf.org/arch/msg/agentproto/IuSzLapWgExiwXaoqnrY2GdeCJ8/) proposed resuming the dialog to inquire about the request. [Elekula](https://mailarchive.ietf.org/arch/msg/agentproto/cva-H0oX50t-o0r9pHylGF91bkU/) asked whether existing request and Task correlation is sufficient. His [subsequent proposal](https://mailarchive.ietf.org/arch/msg/agentproto/Lg5yxmGGAm2dmXl_hlOeQQxQukY/) assigns dialog resumption to B1-6 and individual request identification and outcome retrieval to a separate B1-9.
 
 A discriminating example would put two requests into the same dialog, lose their original replies, then query just one. Which information available to the requester and the delegate picks out that operation? Does it survive renumbering at a relay? An answer should specify the evidence used.
 
@@ -18,7 +18,7 @@ The [two-caller test plan](experiments/outcome-recovery/README.md) includes a co
 
 ## What survives a change in authority or participant?
 
-[Kumon’s retrieval example](https://mailarchive.ietf.org/arch/msg/agentproto/gAe9Xlxp46naoQpGsvOpqxLS8wI/) asks what can be learned when a request for information is refused. [Novak’s handover example](https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/101#issuecomment-7671566146) adds a different participant, a new dialog and new authority. Evidence of an earlier effect may arrive later. What information can legitimately be carried forward, and who may retrieve it?
+[Ise (Shuichi Kumon)](https://mailarchive.ietf.org/arch/msg/agentproto/gAe9Xlxp46naoQpGsvOpqxLS8wI/) asks what can be learned when a request for information is refused. [Novak’s handover example](https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/101#issuecomment-7671566146) adds a different participant, a new dialog and new authority. Evidence of an earlier effect may arrive later. What information can legitimately be carried forward, and who may retrieve it?
 
 ## What belongs in the use case?
 
