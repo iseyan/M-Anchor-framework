@@ -163,6 +163,10 @@ $$
 
 Non-Closure Minimalの開発時には「Zen-style Minimal」という解釈上の呼称も用いた。この呼称は未決を無理に確定しない姿勢との類似を示すもので、実験結果の説明や、禅思想の検証を意味しない。
 
+### 標準化に関する議論
+
+- [AgentProto B1｜中断した操作の結果をどう確認するか](standardization/ietf/agentproto/README.ja.md)
+
 ### 初期の適用事例
 
 - [単一のやり取りに関する事例](examples/case-01-single-interaction.md)

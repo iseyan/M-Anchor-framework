@@ -167,6 +167,10 @@ This parallel treatment of protection and assessment applies the broader assessm
 
 “Zen-style Minimal” was also used as an interpretive label during the development of Non-Closure Minimal. It denotes a resemblance to refraining from forced commitment when a matter remains unresolved. It is not an explanation of the experimental result or a validation of Zen doctrine.
 
+### Standards discussions
+
+- [AgentProto B1 discussions on interrupted operations and outcome recovery](standardization/ietf/agentproto/README.md)
+
 ### Initial application cases
 
 - [Single-interaction case](examples/case-01-single-interaction.md)
