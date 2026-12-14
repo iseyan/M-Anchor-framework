@@ -1,0 +1,3 @@
+# Keep byte-for-byte checks valid on Windows and Unix checkouts.
+* -text
+results/* -text
