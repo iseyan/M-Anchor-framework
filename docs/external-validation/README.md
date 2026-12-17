@@ -12,4 +12,4 @@ What can a particular observer establish from the evidence available at the time
 
 Each record distinguishes the contributor who posed a question from those who proposed semantics, built tests or reported results. The common question is the M-Anchor maintainer's reading of the work. The cited contributors speak for their own work. No endorsement of M-Anchor, validation of the framework as a whole, working group consensus or standards adoption is implied.
 
-The linked revisions fix the scope of this edition. Future entries should identify the revision, the observer, the evidence that changed and the resulting finding. A decision to retry requires its own justification.
+The linked revisions fix the scope of this edition. Future entries should identify the revision, the observer, the evidence that changed and the resulting finding.
