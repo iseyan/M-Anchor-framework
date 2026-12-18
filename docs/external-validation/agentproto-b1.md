@@ -1,6 +1,6 @@
 # AgentProto B1 · Is the second booking a retry?
 
-[Research records](README.md) · 17 December 2026 · [Evaluation at 0acaaa2](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/README.md)
+[Research records](README.md) · 17 December 2026 · Updated 18 December 2026 JST · [Evaluation at 0acaaa2](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/README.md)
 
 A hotel confirms booking O. After a handoff, the successor receives an authorized request C with the same details. The guest might want a second room or might be retrying the first booking. Completing O and authorizing C leave both histories possible.
 
@@ -29,3 +29,11 @@ In the public B1 outcome-check thread, [Elekula agreed that both cases raised in
 2. **Reference access.** In [R12](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/fixtures/B1-R12.json), the holder alone retains the reference. If one permission governs both the reference and the relationship assertions, denying it should leave the successor unable to identify O, although the holder keeps the reference. With separate permissions, test each independently. Access to the reference does not authorize retrieval of the outcome, and recovering either leaves the relationship to C unestablished.
 
 For each test, inspect the surviving evidence as well as the final label. A correct label alone missed the original NC08 problem.
+
+## 18 December 2026 · Proposed wording for recovery
+
+In a [public reply to the B1 thread](https://mailarchive.ietf.org/arch/msg/agentproto/08eRFt3aNenJAfWaQAHUgrrE09I/), Arjun Garg credited Kayode Elekula's proposal and Ise's handoff example as the basis for his evaluation. Garg proposed adding text to [§6.1.5 (Recovery)](https://datatracker.ietf.org/doc/html/draft-manyfolks-agentproto-arch-01#section-6.1.5) of the candidate architecture to complement [§6.1.2](https://datatracker.ietf.org/doc/html/draft-manyfolks-agentproto-arch-01#section-6.1.2).
+
+Applied to the hotel example, Garg's proposed wording leaves the relationship between C and O unknown if authorized application assertions cannot establish it. The successor can resume the dialog, learn that O succeeded and verify that C is authorized while still lacking grounds to distinguish a retry from a second booking. Retrieving O's outcome requires separate authorization. The application decides whether to retry.
+
+Garg said he would continue the detailed evaluation in the repository. This entry records his proposal to the mailing list. Incorporation into the draft and working group agreement remain unconfirmed.
