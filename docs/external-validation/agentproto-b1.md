@@ -1,6 +1,6 @@
 # AgentProto B1 · Is the second booking a retry?
 
-[Research records](README.md) · 17 December 2026 · Updated 18 December 2026 JST · [Evaluation at 0acaaa2](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/README.md)
+[Research records](README.md) · 17 December 2026 · Updated 18 December 2026 JST · [Baseline at 0acaaa2](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/README.md)
 
 A hotel confirms booking O. After a handoff, the successor receives an authorized request C with the same details. The guest might want a second room or might be retrying the first booking. Completing O and authorizing C leave both histories possible.
 
@@ -21,9 +21,9 @@ A hotel confirms booking O. After a handoff, the successor receives an authorize
 
 [Ise's follow-up](https://mailarchive.ietf.org/arch/msg/agentproto/s2b9QB4XgOzR4oQMPE6YBQ0LUXU/) reported AI-assisted reproduction of 36 expected findings and 53 passing B1 tests. These figures describe the reviewed revision. They do not establish a separate manual run by Ise.
 
-## Open checks at this revision
+## Checks raised at `0acaaa2`
 
-In the public B1 outcome-check thread, [Elekula agreed that both cases raised in the follow-up should be tested](https://mailarchive.ietf.org/arch/msg/agentproto/ZqCnb9-wZI1rqhCsmQcFknfok0Q/). The expectations below follow that reply. The conflict outcome applies his earlier rule that conflicting assertions yield `Unknown`. The reverse-order check follows Garg's order-invariance cases. Implementation in a later revision remains open here.
+In the public B1 outcome-check thread, [Elekula agreed that both cases raised in the follow-up should be tested](https://mailarchive.ietf.org/arch/msg/agentproto/ZqCnb9-wZI1rqhCsmQcFknfok0Q/). The expectations below follow that reply. The conflict outcome applies his earlier rule that conflicting assertions yield `Unknown`. The reverse-order check follows Garg's order-invariance cases.
 
 1. **Retraction time.** In [NC13](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/fixtures/B1-NC13.json), A asserts `retry-of` and B asserts `independent-of` under the same ID. Move A's retraction into the future. Before its issue time, the retraction is pending and A's assertion remains effective, so the conflict should yield `Unknown`. At issuance and afterwards, a valid retraction removes only the assertion identified by A's source and the ID. Repeat in reverse order. If the sole valid assertion is withdrawn, the relationship remains `Unknown` rather than taking the opposite value.
 2. **Reference access.** In [R12](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/fixtures/B1-R12.json), the holder alone retains the reference. If one permission governs both the reference and the relationship assertions, denying it should leave the successor unable to identify O, although the holder keeps the reference. With separate permissions, test each independently. Access to the reference does not authorize retrieval of the outcome, and recovering either leaves the relationship to C unestablished.
@@ -37,3 +37,19 @@ In a [public reply to the B1 thread](https://mailarchive.ietf.org/arch/msg/agent
 Applied to the hotel example, Garg's proposed wording leaves the relationship between C and O unknown if authorized application assertions cannot establish it. The successor can resume the dialog, learn that O succeeded and verify that C is authorized while still lacking grounds to distinguish a retry from a second booking. Retrieving O's outcome requires separate authorization. The application decides whether to retry.
 
 Garg said he would continue the detailed evaluation in the repository. This entry records his proposal to the mailing list. Incorporation into the draft and working group agreement remain unconfirmed.
+
+## 18 December 2026 · Round 3 at [0e0f76e](https://github.com/agorail-labs/agentproto-freshness-demo/commit/0e0f76eba18902460b5c67a129b2b0932b1aa2d8)
+
+Garg's [design notes](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/DESIGN-FREEZE-3.md#L11-L19) credit Ise with the two variations on NC13 and R12. Elekula [clarified the expected behavior](https://mailarchive.ietf.org/arch/msg/agentproto/ZqCnb9-wZI1rqhCsmQcFknfok0Q/). Garg [recorded the expected findings before implementation](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/EXPECTED_RESULTS-3.md), revised the evaluator and added seven cases.
+
+| Comparison | What the successor can establish in the [published results](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/results.json) |
+| --- | --- |
+| NC13 → NC19 | Moving A's retraction past the evaluation time leaves it pending. Both assertions remain effective, so their conflict yields `Unknown`. In NC13 only B's `independent-of` assertion survives. |
+| R12 → R17 | In R12 the successor identifies O and recovers its outcome but lacks a relationship assertion. In R17 the holder still retains the reference, but denying access leaves O unidentified to the successor. The relationship is `Unknown` in both. |
+
+**Reproduction.** An AI assistant working with Ise reproduced all 43 expected findings at this revision. All 65 tests in `b1-relationship` passed. The 36 earlier cases kept their previous finding values. The [upstream report](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/REVIEW-NOTE.md#L55-L72) also records 111 passing tests across Garg's repository. Ise's reproduction covered the B1 module only.
+
+**Open questions from Ise's review.** The [experimental model](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/SEMANTICS.md#L125-L142) uses one permission for the reference and assertions supplied by the holder and treats resolution as a condition for identifying O from a holder-only reference.
+
+- **Separate permissions.** In [R19](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/fixtures/B1-R19.json), the full assertion exposes the operation reference in `object`. Withholding the separate reference field would still allow correlation. Allowing only the reference could yield the R12 finding, but R12 tests an absent assertion, not separate permissions.
+- **Meaning of resolution.** In [R20](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/tests/test_b1_relationship.py#L326-L335), should `successor_resolves` establish which operation the reference uniquely identifies within scope, or whether a service is reachable? If the reference already identifies O, reachability can be recorded separately. In R19 the successor identifies O and establishes `retry-of` but lacks authorization to retrieve the outcome.
