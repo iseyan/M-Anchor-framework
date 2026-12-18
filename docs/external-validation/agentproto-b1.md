@@ -1,6 +1,6 @@
 # AgentProto B1 · Is the second booking a retry?
 
-[Research records](README.md) · 17 December 2026 · Updated 18 December 2026 JST · [Baseline at 0acaaa2](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/README.md)
+[Research records](README.md) · 17 December 2026 · Updated 19 December 2026 JST · [Baseline at 0acaaa2](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0acaaa27dc1abcd49b230b41a356d53d4f767535/b1-relationship/README.md)
 
 A hotel confirms booking O. After a handoff, the successor receives an authorized request C with the same details. The guest might want a second room or might be retrying the first booking. Completing O and authorizing C leave both histories possible.
 
@@ -53,3 +53,17 @@ Garg's [design notes](https://github.com/agorail-labs/agentproto-freshness-demo/
 
 - **Separate permissions.** In [R19](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/fixtures/B1-R19.json), the full assertion exposes the operation reference in `object`. Withholding the separate reference field would still allow correlation. Allowing only the reference could yield the R12 finding, but R12 tests an absent assertion, not separate permissions.
 - **Meaning of resolution.** In [R20](https://github.com/agorail-labs/agentproto-freshness-demo/blob/0e0f76eba18902460b5c67a129b2b0932b1aa2d8/b1-relationship/tests/test_b1_relationship.py#L326-L335), should `successor_resolves` establish which operation the reference uniquely identifies within scope, or whether a service is reachable? If the reference already identifies O, reachability can be recorded separately. In R19 the successor identifies O and establishes `retry-of` but lacks authorization to retrieve the outcome.
+
+## 16–19 December 2026 · Interim discussion and follow-up
+
+During the 16 December AgentProto interim, Ise (Shuichi Kumon) raised the distinction between recovering an original operation's outcome and establishing whether a subsequent request is a retry or independent work. The published meeting chat records the hotel-booking example at 14:37 UTC and the distinction between request receipt, execution and confirmation receipt at 14:58 UTC.
+
+In a subsequent public mailing-list reply, Kayode Elekula identified Ise's interrupted-operation handoff example as the starting point for the discussion of operation references.
+
+The interim minutes record these recovery distinctions among the open architectural questions, without attributing individual contributions. No architecture adoption decision was taken.
+
+### Sources
+
+- [Published interim chat](https://datatracker.ietf.org/meeting/interim-2026-agentproto-01/materials/chatlog-interim-2026-agentproto-01-202612160900-00)
+- [Elekula's public follow-up](https://mailarchive.ietf.org/arch/msg/agentproto/_GzVhPbuIHAI2GBONcl1N7kw0zg/)
+- [Interim minutes and follow-up](https://mailarchive.ietf.org/arch/msg/agentproto/kB6FaqFXWkPwgZx2YRIfUtiDc9A/)
